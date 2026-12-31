@@ -4019,12 +4019,13 @@ Constant MYSELF__TX    = "yo mismo";
     !  9: indicación de dónde está el objeto (si está en un soporte)
     !  10: indicación de que se ha perdido (no está en ninguno de los
     !     casos anteriores)
+    ! x1 es quien o lo que contiene el objeto (0 si no está en ningún
+    ! sitio), y x2, el objeto.
     switch(n)
     {
      1: "Objetos que has manejado:^";
      2: "Ninguno.";
-!    3: print "   (puest", (o) noun, ")";
-     3: print "   (puesto)"; ! [infsp] fixed, no se pasa el objeto
+     3: print "   (puest", (o) x2, ")";
 !   4: print "   (l", (o) noun, " llevas)";
      4: print "   (contigo)"; ! [infsp] fixed
 !     5: print "   (en poder ", (del) noun, ")"; !siendo x1 el animate que lo tiene
@@ -4033,8 +4034,7 @@ Constant MYSELF__TX    = "yo mismo";
      7: print "   (ahora en ", (the) x1, ")";
      8: print "   (ahora dentro ", (del) x1, ")";
      9: print "   (ahora en ", (the) x1, ")";
-!     10: print "   (perdid", (o) x1, ")";
-      10: print "   (perdido)"; ! [infsp] fixed
+     10: print "   (perdid", (o) x2, ")";
 }
 
   Open:
