@@ -28,6 +28,7 @@
 !                   TryGivenObject          SP PATCH
 !                   Indefart                SP PATCH
 !                   ChangePlayer            SP PATCH
+!                   CDefart                 SP PATCH (llama a la del nucleo)
 
 
 
@@ -622,6 +623,22 @@
     lightflag = OffersLight(parent(player));
     if (lightflag == 0) location = thedark;
     print_player_flag = flag;
+];
+
+! #############################################################################
+! [infsp] CDefart: es lo que ejecuta (The). El nucleo imprimia YOU__TX para el
+! protagonista hasta 2014; ahora imprime su short_name, que en 1a y 2a
+! persona es "yo mismo" o "ti mismo" y no sirve como sujeto. En 3a persona, o
+! si el protagonista no define narrative_voice, se deja el nombre: el juego
+! puede haberle puesto uno propio, y AsignarPersona no fija YOU__TX sin voz.
+#ifdef INFSPR_adv;Message "   Incluyendo reemplazo CDefart"; #endif;
+[ CDefart obj;
+    if (obj == player && player provides narrative_voice &&
+        player.narrative_voice ~= 3) {
+        print (string) YOU__TX;
+        return;
+    }
+    INFSP_CDefart(obj);
 ];
 
 

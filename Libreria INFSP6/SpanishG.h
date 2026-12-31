@@ -546,7 +546,7 @@ Verb 'sal' 'fuera' 'afuera' 'salte' 'bajate' 'levantate' 'bajarse'
     * 'afuera'                           -> Exit;
 VerboIrregular "salir" with imperativo 'sal' 'fuera' 'afuera' 'salte'
     'salirse' 'salirte';
-VerboIrregular "bajar" with imperativo 'bajate' 'bajarse' 'bajarte';
+VerboIrregular "bajar" with imperativo 'bajate' 'bajarse' 'bajarte' 'baja';
 VerboIrregular "levantar" with imperativo 'levantate' 'levantarse'
     'levantarte';
 Verb 'baja'                                          ! 021230

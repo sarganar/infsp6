@@ -45,6 +45,7 @@ Replace BestGuess;
 
 Replace AskPlayer;
 Replace ChangePlayer;
+Replace CDefart INFSP_CDefart; ! la del núcleo queda como INFSP_CDefart
 
 
 ! ---------------------------------------------------------------------------
@@ -2143,6 +2144,12 @@ Constant MYSELF__TX    = "yo mismo";
 ! =============================================================================
 
 
+! Título del juego, para empezar una frase. Story vale 0 si el juego no la
+! define.
+[ INFSP_Titulo;
+    if (Story) print (string) Story; else print "El juego";
+];
+
 [ ActorNarrativeVoice;
     if (actor ~= player) return 3;
     if (player provides narrative_voice) return player.narrative_voice;
@@ -3014,7 +3021,13 @@ Constant MYSELF__TX    = "yo mismo";
     switch(n)
     {
       1:
-        print_ret (The) x1, " no puede tener cosas dentro.";
+        if (x1 == player) {
+            ! (puedes_) conjuga según el actor, que aquí puede ser otro.
+            x2 = actor; actor = player;
+            print (The) x1, " no ", (puedes_) " tener cosas dentro.^";
+            actor = x2; rtrue;
+        }
+        print_ret (The) x1, " no puede", (n) x1, " tener cosas dentro.";
       2:
         print_ret (The) x1, " ", (esta) x1, " cerrad", (o) x1, ".";
       3:
@@ -3455,24 +3468,24 @@ Constant MYSELF__TX    = "yo mismo";
     }
     
  LMode1:
-    ! La acción ModoM1 se genera ante el comando BREVE (o NORMAL). La
-    ! librería imprime la constante Historia y a continuación este
-    ! mensaje.
+    ! La acción ModoM1 se genera ante el comando BREVE (o NORMAL). El
+    ! mensaje debe empezar con el título: el núcleo ya no lo imprime.
+    INFSP_Titulo();
     " está ahora en su modo normal ~breve~, que da sólo descripciones
     largas de los lugares la primera vez que son visitadas, y
     descripciones cortas en otro caso.";
 
  LMode2:
-    ! La acción ModoM2 se genera ante el comando LARGO. La
-    ! librería imprime la constante Historia y a continuación este
-    ! mensaje.
+    ! La acción ModoM2 se genera ante el comando LARGO. El
+    ! mensaje debe empezar con el título: el núcleo ya no lo imprime.
+    INFSP_Titulo();
     " está ahora en su modo ~largo~, que siempre da descripciones
     largas de los lugares (incluso si ya habías estado antes).";
 
  LMode3:
-    ! La acción ModoM3 se genera ante el comando SUPERBREVE. La
-    ! librería imprime la constante Historia y a continuación este
-    ! mensaje.
+    ! La acción ModoM3 se genera ante el comando SUPERBREVE. El
+    ! mensaje debe empezar con el título: el núcleo ya no lo imprime.
+    INFSP_Titulo();
     " está ahora en su modo ~superbreve~, que siempre da descripciones
     cortas de los lugares (incluso si nunca habías estado antes).";
     
@@ -4013,12 +4026,13 @@ Constant MYSELF__TX    = "yo mismo";
     !  9: indicación de dónde está el objeto (si está en un soporte)
     !  10: indicación de que se ha perdido (no está en ninguno de los
     !     casos anteriores)
+    ! x1 es quien o lo que contiene el objeto (0 si no está en ningún
+    ! sitio), y x2, el objeto.
     switch(n)
     {
      1: "Objetos que has manejado:^";
      2: "Ninguno.";
-!    3: print "   (puest", (o) noun, ")";
-     3: print "   (puesto)"; ! [infsp] fixed, no se pasa el objeto
+     3: print "   (puest", (o) x2, ")";
 !   4: print "   (l", (o) noun, " llevas)";
      4: print "   (contigo)"; ! [infsp] fixed
 !     5: print "   (en poder ", (del) noun, ")"; !siendo x1 el animate que lo tiene
@@ -4027,8 +4041,7 @@ Constant MYSELF__TX    = "yo mismo";
      7: print "   (ahora en ", (the) x1, ")";
      8: print "   (ahora dentro ", (del) x1, ")";
      9: print "   (ahora en ", (the) x1, ")";
-!     10: print "   (perdid", (o) x1, ")";
-      10: print "   (perdido)"; ! [infsp] fixed
+     10: print "   (perdid", (o) x2, ")";
 }
 
   Open:
@@ -4246,15 +4259,13 @@ Constant MYSELF__TX    = "yo mismo";
  Remove:
     ! 2 mensajes de error y 1 de exito
     !   1: El recipiente que contiene el objeto que el jugador quiere
-    !      sacar, está cerrado. (ml_o apunta al objeto, no al
-    !      recipiente, el cual puede obtenerse con parent(ml_o))
+    !      sacar, está cerrado. (x1 es el recipiente, no el objeto)
     !   2: El objeto no está dentro del recipiente que el jugador ha
     !     dicho.
     !   3: Exito
     switch(n)
     {
-     1: "Por desgracia ", (the) parent(x1), " ",(esta) parent(x1),
-     " cerrad", (o) parent(x1), ".";
+     1: "Por desgracia ", (the) x1, " ", (esta) x1, " cerrad", (o) x1, ".";
      2: if (second has animate)
      "¡Pero si no ", (lo) x1, " tiene", (n) second, "!";
     "¡Pero si no ", (esta) x1, " ahí ahora!";
@@ -4337,12 +4348,12 @@ Constant MYSELF__TX    = "yo mismo";
 
  ScriptOn:
     ! 1: Error, ya estaba activada la transcrcipción
-    ! 2: Éxito (parte inicial del mensaje, la librería añade el título
-    !    del juego obtenido de la constante Historia)
+    ! 2: Éxito. El mensaje debe incluir los datos del juego: el núcleo ya no
+    !    los imprime.
     switch(n)
     {
      1: "La transcripción ya estaba activada.";
-     2: "Iniciando la transcripción de ";
+     2: print "Iniciando la transcripción de"; VersionSub();
      3:  "Intento fallido de comienzo de transcripción.";
     }
 
