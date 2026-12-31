@@ -17,6 +17,9 @@ v6.12 - Cambios posteriores a la R 260915
     6.12.2.
   - Objects 3 y 10: en la lista de OBJETOS, "puesto" y "perdido"
     concuerdan con el objeto, que el nucleo pasa ahora en x2.
+  - BAJA <objeto> responde "No es algo donde puedas bajar", no "puedas
+    abajo": 'baja' es tambien nombre de la direccion abajo, y ahora consta
+    como imperativo de "bajar".
 
 v6.12 - R 260915 - INFSP6 al dia con inform6lib (o sea inform-6.12)
   - Puerto completo de la base de la libreria: de "Inform 6/11" (2004) a
