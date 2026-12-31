@@ -2143,6 +2143,12 @@ Constant MYSELF__TX    = "yo mismo";
 ! =============================================================================
 
 
+! Título del juego, para empezar una frase. Story vale 0 si el juego no la
+! define.
+[ INFSP_Titulo;
+    if (Story) print (string) Story; else print "El juego";
+];
+
 [ ActorNarrativeVoice;
     if (actor ~= player) return 3;
     if (player provides narrative_voice) return player.narrative_voice;
@@ -3455,24 +3461,24 @@ Constant MYSELF__TX    = "yo mismo";
     }
     
  LMode1:
-    ! La acción ModoM1 se genera ante el comando BREVE (o NORMAL). La
-    ! librería imprime la constante Historia y a continuación este
-    ! mensaje.
+    ! La acción ModoM1 se genera ante el comando BREVE (o NORMAL). El
+    ! mensaje debe empezar con el título: el núcleo ya no lo imprime.
+    INFSP_Titulo();
     " está ahora en su modo normal ~breve~, que da sólo descripciones
     largas de los lugares la primera vez que son visitadas, y
     descripciones cortas en otro caso.";
 
  LMode2:
-    ! La acción ModoM2 se genera ante el comando LARGO. La
-    ! librería imprime la constante Historia y a continuación este
-    ! mensaje.
+    ! La acción ModoM2 se genera ante el comando LARGO. El
+    ! mensaje debe empezar con el título: el núcleo ya no lo imprime.
+    INFSP_Titulo();
     " está ahora en su modo ~largo~, que siempre da descripciones
     largas de los lugares (incluso si ya habías estado antes).";
 
  LMode3:
-    ! La acción ModoM3 se genera ante el comando SUPERBREVE. La
-    ! librería imprime la constante Historia y a continuación este
-    ! mensaje.
+    ! La acción ModoM3 se genera ante el comando SUPERBREVE. El
+    ! mensaje debe empezar con el título: el núcleo ya no lo imprime.
+    INFSP_Titulo();
     " está ahora en su modo ~superbreve~, que siempre da descripciones
     cortas de los lugares (incluso si nunca habías estado antes).";
     

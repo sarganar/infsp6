@@ -9,6 +9,9 @@ v6.12 - Cambios posteriores a la R 260915
   - Remove 1: al sacar algo de un recipiente cerrado se nombra el
     recipiente, no la habitacion. El nucleo pasa el recipiente en x1 desde
     la 6.12.1.
+  - LMode1, LMode2 y LMode3: BREVE, LARGO y SUPERBREVE vuelven a empezar
+    con el titulo del juego, que el nucleo ya no imprime desde la 6.12.2.
+    Si el juego no define Story, dicen "El juego".
 
 v6.12 - R 260915 - INFSP6 al dia con inform6lib (o sea inform-6.12)
   - Puerto completo de la base de la libreria: de "Inform 6/11" (2004) a
