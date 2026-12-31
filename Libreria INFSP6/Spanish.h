@@ -4341,12 +4341,12 @@ Constant MYSELF__TX    = "yo mismo";
 
  ScriptOn:
     ! 1: Error, ya estaba activada la transcrcipción
-    ! 2: Éxito (parte inicial del mensaje, la librería añade el título
-    !    del juego obtenido de la constante Historia)
+    ! 2: Éxito. El mensaje debe incluir los datos del juego: el núcleo ya no
+    !    los imprime.
     switch(n)
     {
      1: "La transcripción ya estaba activada.";
-     2: "Iniciando la transcripción de ";
+     2: print "Iniciando la transcripción de"; VersionSub();
      3:  "Intento fallido de comienzo de transcripción.";
     }
 
