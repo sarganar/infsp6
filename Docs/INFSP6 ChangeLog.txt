@@ -25,6 +25,9 @@ v6.12 - Cambios posteriores a la R 260915
     la persona, el numero y el genero fijados con AsignarPersona(). En 3a
     persona, o si el protagonista no define narrative_voice, se sigue
     imprimiendo su nombre.
+  - EmptyT 1: "no puede tener cosas dentro" concuerda en numero con el
+    objeto ("Las cajas no pueden...") y se conjuga segun la persona y el
+    numero del protagonista ("Tu no puedes...", "Yo no puedo...").
 
 v6.12 - R 260915 - INFSP6 al dia con inform6lib (o sea inform-6.12)
   - Puerto completo de la base de la libreria: de "Inform 6/11" (2004) a

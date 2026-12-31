@@ -3021,7 +3021,13 @@ Constant MYSELF__TX    = "yo mismo";
     switch(n)
     {
       1:
-        print_ret (The) x1, " no puede tener cosas dentro.";
+        if (x1 == player) {
+            ! (puedes_) conjuga según el actor, que aquí puede ser otro.
+            x2 = actor; actor = player;
+            print (The) x1, " no ", (puedes_) " tener cosas dentro.^";
+            actor = x2; rtrue;
+        }
+        print_ret (The) x1, " no puede", (n) x1, " tener cosas dentro.";
       2:
         print_ret (The) x1, " ", (esta) x1, " cerrad", (o) x1, ".";
       3:
