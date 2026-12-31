@@ -4246,15 +4246,13 @@ Constant MYSELF__TX    = "yo mismo";
  Remove:
     ! 2 mensajes de error y 1 de exito
     !   1: El recipiente que contiene el objeto que el jugador quiere
-    !      sacar, está cerrado. (ml_o apunta al objeto, no al
-    !      recipiente, el cual puede obtenerse con parent(ml_o))
+    !      sacar, está cerrado. (x1 es el recipiente, no el objeto)
     !   2: El objeto no está dentro del recipiente que el jugador ha
     !     dicho.
     !   3: Exito
     switch(n)
     {
-     1: "Por desgracia ", (the) parent(x1), " ",(esta) parent(x1),
-     " cerrad", (o) parent(x1), ".";
+     1: "Por desgracia ", (the) x1, " ", (esta) x1, " cerrad", (o) x1, ".";
      2: if (second has animate)
      "¡Pero si no ", (lo) x1, " tiene", (n) second, "!";
     "¡Pero si no ", (esta) x1, " ahí ahora!";

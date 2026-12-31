@@ -5,6 +5,11 @@
 
 Referencia: xxxxxx_git: Tomado de Repositorio Informate/.git (ej 030305_git)
 
+v6.12 - Cambios posteriores a la R 260915
+  - Remove 1: al sacar algo de un recipiente cerrado se nombra el
+    recipiente, no la habitacion. El nucleo pasa el recipiente en x1 desde
+    la 6.12.1.
+
 v6.12 - R 260915 - INFSP6 al dia con inform6lib (o sea inform-6.12)
   - Puerto completo de la base de la libreria: de "Inform 6/11" (2004) a
     "inform6lib 6.12.8" (gitlab.com/DavidGriffith/inform6lib), la
